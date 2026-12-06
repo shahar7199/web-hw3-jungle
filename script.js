@@ -7,9 +7,26 @@ const animals = [
   { id: 'toucan', name: 'Toucan', description: 'The colorful explorer', key: '4', tint: '#D5E9D8' },
   { id: 'frog', name: 'Frog', description: 'The little jumper', key: '5', tint: '#E1EECD' },
   { id: 'tiger', name: 'Tiger', description: 'The striped hunter', key: '6', tint: '#F8E1C1' },
-  { id: 'snake', name: 'Snake', description: 'The silent slitherer', key: '7', tint: '#E1E9D5' },
+  { id: 'snake', name: 'Snake', description: 'A real rattlesnake warning', key: '7', tint: '#E1E9D5' },
   { id: 'owl', name: 'Owl', description: 'The midnight watcher', key: '8', tint: '#EDE1D2' }
 ];
+// Animal recordings from Wikimedia Commons (see AUDIO_SOURCES.md).
+// Remote audio is used instead of the earlier computer-generated effects.
+// A network connection is required until the recordings are downloaded locally.
+const realSoundFiles = {
+  lion: 'Lion_raring-sound1TamilNadu178.ogg',
+  elephant: 'Elephant_voice_-_trumpeting.ogg',
+  monkey: 'Pant-hoot_call_made_by_a_male_chimpanzee.ogg',
+  toucan: 'Keel-billed_toucan.ogg',
+  frog: 'Single_Frog_Croak.oga',
+  tiger: 'Tiger_sound_effect.wav',
+  snake: 'Rattlesnake.ogg',
+  owl: 'Strix_aluco_male.oga'
+};
+// The snake sound is a real rattlesnake warning recording on Wikimedia Commons.
+const realSoundURL = (filename) =>
+  `https://commons.wikimedia.org/wiki/Special:Redirect/file/${encodeURIComponent(filename)}`;
+
 const grid = document.getElementById('animalGrid');
 const ambience = document.getElementById('backgroundMusic');
 const musicToggle = document.getElementById('musicToggle');
@@ -31,7 +48,7 @@ function renderAnimals() {
     card.setAttribute('aria-label', `Play ${animal.name} sound, keyboard ${animal.key}`);
     card.style.setProperty('--tint', animal.tint);
     card.innerHTML = `
-      <div class="card-art"><img src="images/${animal.id}.svg" alt="${animal.name} illustration" loading="lazy"></div>
+      <div class="card-art"><img src="${animal.id}.svg" alt="${animal.name} illustration" loading="lazy"></div>
       <div class="card-body">
         <div class="card-upper"><span class="card-number">CREATURE / ${String(index + 1).padStart(2, '0')}</span><span class="shortcut">${animal.key}</span></div>
         <h3 class="animal-name">${animal.name}</h3>
@@ -39,8 +56,9 @@ function renderAnimals() {
         <div class="listen-row"><span>CLICK TO LISTEN</span><span class="listen-icon" aria-hidden="true">◖))</span></div>
       </div>`;
     grid.appendChild(card);
-    const player = new Audio(`sounds/${animal.id}.wav`);
+    const player = new Audio(realSoundURL(realSoundFiles[animal.id]));
     player.preload = 'none';
+    player.volume = 0.82; // Keep animal calls clear and comfortable.
     player.addEventListener('ended', () => {
       card.classList.remove('is-playing');
       if (activeCard === card) activeCard = null;
@@ -73,7 +91,7 @@ function playAnimal(id) {
   audio.currentTime = 0;
   audio.play().catch(() => {
     card.classList.remove('is-playing');
-    showMessage('Sound could not play. Please try again.');
+    showMessage('Could not load recording. Check internet connection.');
   });
   showMessage(`Now listening: ${animal.name}`);
 }
@@ -86,7 +104,7 @@ function updateMusicButton() {
 }
 function toggleMusic() {
   if (ambience.paused) {
-    ambience.volume = 0.26;
+    ambience.volume = 0.14;
     ambience.play().then(() => showMessage('Jungle ambience is on')).catch(() => showMessage('Tap Music to enable audio'));
   } else {
     ambience.pause();
@@ -143,7 +161,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 // Browser autoplay policies can block sound until the user interacts with the page.
 // Try playing the ambience on load, then allow an explicit button click if blocked.
 window.addEventListener('load', () => {
-  ambience.volume = 0.26;
+  ambience.volume = 0.14;
   ambience.play().catch(() => {
     // Normal browser behavior: waiting for the user's first interaction.
     updateMusicButton();
