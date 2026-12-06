@@ -24,8 +24,7 @@ const realSoundFiles = {
   owl: 'Strix_aluco_male.oga'
 };
 // The snake sound is a real rattlesnake warning recording on Wikimedia Commons.
-const realSoundURL = (filename) =>
-  `https://commons.wikimedia.org/wiki/Special:Redirect/file/${encodeURIComponent(filename)}`;
+const realSoundURL = (filename) => `sounds/real/${encodeURIComponent(filename)}`;
 
 const grid = document.getElementById('animalGrid');
 const ambience = document.getElementById('backgroundMusic');
@@ -48,7 +47,7 @@ function renderAnimals() {
     card.setAttribute('aria-label', `Play ${animal.name} sound, keyboard ${animal.key}`);
     card.style.setProperty('--tint', animal.tint);
     card.innerHTML = `
-      <div class="card-art"><img src="${animal.id}.svg" alt="${animal.name} illustration" loading="lazy"></div>
+      <div class="card-art"><img src="images/${animal.id}.svg" alt="${animal.name} illustration" loading="lazy"></div>
       <div class="card-body">
         <div class="card-upper"><span class="card-number">CREATURE / ${String(index + 1).padStart(2, '0')}</span><span class="shortcut">${animal.key}</span></div>
         <h3 class="animal-name">${animal.name}</h3>
