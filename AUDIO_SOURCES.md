@@ -1,9 +1,7 @@
 # Audio sources — real animal recordings
 
 Most animal calls are real recordings hosted at Wikimedia Commons. The snake uses a CC0 snake-hiss sound effect hosted by SFXMint.
-The site currently streams them on demand, so **an internet connection is required**.
-For a fully self-contained assignment, run `python download_real_sounds.py` from this folder,
-which saves the recordings under `sounds/real/` and switches the website to those files.
+All eight recordings are included in `sounds/real/` and played locally. The tiger source WAV is included as a compressed OGG copy to keep the ZIP smaller.
 
 | Animal | Wikimedia Commons source |
 | --- | --- |
@@ -13,7 +11,7 @@ which saves the recordings under `sounds/real/` and switches the website to thos
 | Toucan | https://commons.wikimedia.org/wiki/File:Keel-billed_toucan.ogg |
 | Frog | https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga |
 | Tiger | https://commons.wikimedia.org/wiki/File:Tiger_sound_effect.wav |
-| Snake | https://sfxmint.com/sounds/snake-hiss-08 |
+| Snake | https://commons.wikimedia.org/wiki/File:Rattlesnake.ogg |
 | Owl | https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga |
 
 **Attribution and licensing:** See each linked file page for the original author and license.
