@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102f28">
+  <meta name="description" content="An interactive jungle sound safari. Discover eight animals through sound and play.">
+  <title>Shahar Matalon Jungle</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="leaf leaf-a" aria-hidden="true"></div><div class="leaf leaf-b" aria-hidden="true"></div>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="Jungle Sound Safari home"><span class="brand-icon">✳</span> WILD<span class="brand-light">/</span>WONDER</a>
+    <div class="header-right"><span class="edition">A SOUND EXPERIENCE · 2026</span><button class="sound-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music"><span id="musicIcon">♫</span><span id="musicLabel">Music off</span></button></div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="hero-eyebrow"><span class="eyebrow-line"></span>WELCOME TO THE WILD<span class="eyebrow-line"></span></div>
+      <h1 id="pageTitle">Jungle <span>Sound Safari<span class="star">✳</span></span></h1>
+      <p class="hero-copy">Eight wild creatures. One beautiful rainforest.<br>Tap an animal or press its number to hear the jungle come alive.</p>
+      <div class="hero-controls"><a class="discover" href="#animals">EXPLORE THE JUNGLE <span aria-hidden="true">↘</span></a><button type="button" class="quiet" id="stopButton"><span aria-hidden="true">◼</span> STOP SOUNDS</button></div>
+      <div class="hero-footer"><span><span class="pulse-dot"></span> INTERACTIVE EXPERIENCE</span><span>SCROLL TO DISCOVER ↓</span></div>
+    </section>
+    <section class="animal-section" id="animals" aria-labelledby="animalsTitle">
+      <div class="section-heading"><div><p class="kicker">01 / THE INHABITANTS</p><h2 id="animalsTitle">Meet the <em>wild ones.</em></h2></div><p class="section-description">Every animal has a voice.<br>Choose one and listen closely.</p></div>
+      <div id="animalGrid" class="animal-grid" aria-label="Animal sound buttons"></div>
+    </section>
+    <section class="experience-section" aria-labelledby="howTitle"><div class="tips-copy"><p class="kicker">02 / HOW TO EXPLORE</p><h2 id="howTitle">Your safari,<br><em>your rules.</em></h2></div><div class="tip"><span class="tip-num">01</span><div><h3>Tap to listen</h3><p>Click any animal card to hear its signature call.</p></div></div><div class="tip"><span class="tip-num">02</span><div><h3>Use the keyboard</h3><p>Press keys <kbd>1</kbd> through <kbd>8</kbd> to discover each sound.</p></div></div><div class="tip"><span class="tip-num">03</span><div><h3>Set the mood</h3><p>Toggle the background ambience for a rainforest atmosphere.</p></div></div></section>
+  </main>
+  <footer><span class="footer-brand">WILD/WONDER <span>✳</span></span><span>MADE BY SHAHAR MATALON · WEB HOMEWORK 03</span><a href="#top">BACK TO TOP ↑</a></footer>
+  <div class="toast" id="soundStatus" role="status" aria-live="polite">Ready to explore</div>
+  <audio id="backgroundMusic" src="sounds/jungle_ambience.wav" loop preload="none"></audio>
+</body>
+</html>
